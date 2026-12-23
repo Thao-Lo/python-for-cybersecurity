@@ -1,5 +1,5 @@
 # A set is a collection of UNIQUE ELEMENTS, useful for removing DUPPLICATES and COMPARING collection of data
-# use {}
+# use {} BUT empty_set = set()
 # no index, no order
 
 # 3.1 Creating a set
