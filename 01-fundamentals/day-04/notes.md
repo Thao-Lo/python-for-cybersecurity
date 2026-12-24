@@ -1,6 +1,6 @@
 # Day 4 – Python Data Structures
 
-## Lists
+## Lists []
 - Ordered and mutable collections.
 - Allow duplicate values.
 - Indexing starts from zero.
@@ -18,14 +18,14 @@
 - reverse(): Reverse the list in place.
 - count(): Count occurrences.
 
-## Tuples
+## Tuples ()
 - Ordered and immutable collections.
 - Allow duplicate values.
 - Useful for fixed records.
 - Single-element tuple requires a comma.
 - Tuple unpacking assigns elements to variables.
 
-## Sets
+## Sets {}, empty set set()
 - Unordered collections of unique elements.
 - Automatically remove duplicates.
 - Do not support indexing.
@@ -40,7 +40,7 @@
 - Difference (-): Elements only in the first set.
 - Symmetric difference (^): Non-common elements.
 
-## Dictionaries
+## Dictionaries {}
 - Store key-value pairs.
 - Mutable and preserve insertion order.
 - Keys must be unique.
