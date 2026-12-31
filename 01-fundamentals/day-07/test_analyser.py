@@ -1,0 +1,1 @@
+#6 Automated test
