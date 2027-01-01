@@ -40,6 +40,7 @@ def validate_event(event) -> dict:
     
     new_event = {}
     
+    # Check all six required fields: id, timestamp, ip, username, service, status.
     keys = ('id', 'timestamp', 'ip', 'username', 'service', 'status')
     for key in keys:
             if key not in event:
@@ -50,6 +51,8 @@ def validate_event(event) -> dict:
            new_event[key] = validate_ip(validate_text(key, value))             
         elif key == 'status':           
             new_event[key] = validate_status(validate_text(key, value))
+            
+        # Convert service names to uppercase and preserve username casing.        
         elif key == 'service':
             new_event[key] = validate_text(key, value).upper()                 
         else:
@@ -67,6 +70,8 @@ def process_event(events) -> tuple:
         try:
             new_event = validate_event(event)
             valid_events.append(new_event)
+            
+        # Store its ID and error message in errors. Use "Unknown" if the ID is unavailable.
         except (ValueError, TypeError) as e:
             error = {}
             error['id'] = event.get('id', "Unknown")
@@ -76,6 +81,6 @@ def process_event(events) -> tuple:
 
 valid_events, errors = process_event(security_events)
 
-print(valid_events)
-print("")
+#print(valid_events)
+#print("")
 print(errors)
