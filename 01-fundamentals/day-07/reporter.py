@@ -1,7 +1,4 @@
 #4 Report generation
-from security_events import security_events
-from validators import process_event
-from detectors import (detect_alerts, aggregate_activity)
 
 # Function 11: create a severity ranking dictionary
 def get_severity_rank(alert) -> int:
@@ -14,10 +11,6 @@ def get_severity_rank(alert) -> int:
 
 
 # Function 12: investigation summary, IP activity, security alerts, alert summary, processing errors
-valid, errors = process_event(security_events)
-activities = aggregate_activity(valid)
-alerts = detect_alerts(valid)
-
 def display_report(valid, errors, activities, alerts):    
     valid_events_count = len(valid)    
     error_events_count = len(errors)
@@ -40,7 +33,7 @@ def display_report(valid, errors, activities, alerts):
                         
         unique_source_ip.add(event.get('ip')) # Unique source IP
    
-        
+    # Handle empty datasets without stopping the report
     if valid_events_count == 0:
         auth_failure_rate = 0.0
     else:
@@ -97,4 +90,5 @@ def display_report(valid, errors, activities, alerts):
             print(f"{error['id']}: {error['message']}") 
         
     print("\n===== INVESTIGATION COMPLETED =====")
-display_report(valid, errors, activities, alerts)
+    
+#display_report(valid, errors, activities, alerts)

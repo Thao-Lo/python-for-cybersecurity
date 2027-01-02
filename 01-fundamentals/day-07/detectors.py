@@ -2,9 +2,9 @@
 
 # Function 6: Group validated events by source IP, count success and failed logins
 from security_events import security_events
-from validators import process_event
+from validators import process_events
 
-valid_events = process_event(security_events)[0]
+valid_events = process_events(security_events)[0]
 
 def aggregate_activity(valid_events) -> dict:
     aggregate_events = {}    
@@ -93,5 +93,5 @@ def detect_alerts(events) -> list[dict]:
     
     return alerts
 #print(aggregate_activity(valid_events))
-print(detect_alerts(valid_events))
+#print(detect_alerts(valid_events))
     

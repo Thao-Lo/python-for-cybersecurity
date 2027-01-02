@@ -63,7 +63,7 @@ def validate_event(event) -> dict:
             
 
 # Function 5: create valid_events and errors list. store ID and error message in errors, use Unknown if ID is unvailable
-def process_event(events) -> tuple:
+def process_events(events) -> tuple:
     valid_events = []
     errors = []
     for event in events:
@@ -79,8 +79,8 @@ def process_event(events) -> tuple:
             errors.append(error)
     return (valid_events, errors)
 
-valid_events, errors = process_event(security_events)
+valid_events, errors = process_events(security_events)
 
 #print(valid_events)
 #print("")
-print(errors)
+#print(errors)
